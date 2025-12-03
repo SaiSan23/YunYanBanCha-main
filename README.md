@@ -2,6 +2,9 @@
 
 **雲雁伴茶** 是一個結合在地觀光與茶文化的互動式網頁應用程式。本專案採用 **微服務 (Microservices)** 架構設計，並透過 Docker 容器化技術進行部署，整合了任務闖關、優惠券兌換、天氣預報與問卷調查等功能，旨在為使用者提供豐富的旅遊體驗。
 
+![image1.png](readme-images/image1.png)
+![image2.png](readme-images/image2.png)
+
 ## ✨ 核心功能 (Features)
 
 * **🗺️ 任務闖關系統 (Mission System)**
