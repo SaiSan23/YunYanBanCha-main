@@ -1,0 +1,133 @@
+.task-item {
+    margin: 1rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    background: #fff;
+    border-radius: 10px;
+    padding: 1rem 1.5rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    transition: transform 0.2s ease, background 0.3s ease;
+}
+.task-item:hover {
+    background-color: #f9f8f6;
+    transform: translateY(-2px);
+}
+.task-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--tea-brown);
+}
+.task-desc {
+    font-size: 1.2rem;
+    color: #555;
+    flex: 1 1 auto;
+}
+.status-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+}
+.status-dot.green {
+    background-color: #28a745;
+}
+.status-dot.red {
+    background-color: #34f8de;
+}
+.task-action-btn {
+    background: var(--tea-green);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0.3rem 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.task-action-btn:hover {
+    background: #8fb773;
+}
+.task-item.completed {
+    background-color: #e9e9e9;
+    color: #999;
+    pointer-events: none;
+    opacity: 0.7;
+}
+.task-item.completed .task-action-btn {
+    background-color: #ccc;
+    cursor: default;
+    color: white;
+}
+
+/* Modal styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.6);
+}
+.modal-content {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(10px);
+    width: 80%;
+    max-width: 700px;
+    margin: 20vh auto;
+    font-size: 1.3rem;
+    padding: 2.5rem 3rem;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    text-align: center;
+    position: relative;
+    font-family: 'Kanit', 'Inter', sans-serif;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    color: var(--tea-dark);
+    animation: popup-fadein 0.3s ease-in-out;
+    max-height: 70vh;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #ccc transparent;
+}
+.modal-content img {
+    display: block;
+    margin: 1rem auto;
+    max-width: 100%;
+    height: auto;
+}
+.modal-content::-webkit-scrollbar {
+    width: 8px;
+}
+.modal-content::-webkit-scrollbar-thumb {
+    background-color: #ccc;
+    border-radius: 4px;
+}
+.modal-content::-webkit-scrollbar-track {
+    background-color: transparent;
+}
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #999;
+    transition: color 0.2s ease-in-out;
+}
+.close-btn:hover {
+    color: #000;
+    cursor: pointer;
+}
+@keyframes popup-fadein {
+    0% {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}

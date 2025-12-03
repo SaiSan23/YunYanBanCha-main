@@ -1,0 +1,820 @@
+:root {
+    --tea-green: #A8C686;
+    --tea-brown: #967259;
+    --tea-dark: #3c2f2f;
+}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-size: 14px;
+    background-color: rgba(224,216,204,1);
+    font-family: 'Inter', sans-serif;
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+    }
+
+/* === 背景圖 === */
+.background-image {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: url("/images/v2_248.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    z-index: -1;
+    filter: sepia(40%) brightness(95%) contrast(110%);
+}
+.background-image::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.3));
+    z-index: -1;
+}
+
+/* === 頂部區域 === */
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 2rem 3vw 0 3vw;
+    position: relative;
+}
+
+.main-title {
+    font-size: 7vw;
+    color: #f1f0e4;
+}
+
+.task-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 1rem;
+    align-items: center;
+}
+
+.task-button {
+    padding: 0.5rem 1rem;
+    background: rgba(131, 133, 130, 0.8);
+    border: 2px solid white;
+    /* border-radius: 8px; */
+    border-radius: 0 !important;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    width: fit-content;
+    max-width: 500px;
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* .task-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+} */
+.task-button:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+  }
+  
+
+.task-button img {
+    width: 7vw;
+    height: auto;
+}
+
+.task-button span {
+    font-size: 2rem;
+    color: white;
+    white-space: nowrap;
+}
+
+
+
+.login-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.login-btn img {
+    width: 12vw;
+    height: auto;
+}
+
+.login-btn span {
+    font-size: 2vw;
+    color: white;
+}
+
+/* === 中央內容 === */
+.main-content {
+    position: relative;
+    width: 90vw;
+    max-width: 1200px;
+    margin: 3vh auto;
+    background: rgba(255, 255, 255, 0.7);
+    padding: 2rem 2rem;
+    z-index: 1;
+    text-align: center;
+    box-shadow: 2px 2px 2px 1px rgba(0, 0, 0, 0.4);
+}
+
+.location-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    font-size: 2vw;
+    font-family: 'Instrument Sans', sans-serif;
+    color: #373f2d;
+    margin-bottom: 2rem;
+}
+
+.location-divider {
+    font-size: 2vw;
+    color: #323429;
+}
+
+.quiz-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin: 0 auto;
+    text-decoration: none;
+}
+
+.quiz-btn img {
+    width: 15vw;
+    height: auto;
+}
+
+.quiz-btn span {
+    font-size: 2vw;
+    color: #323429;
+}
+
+/* === 底部文字 === */
+.bottom-left {
+    position: absolute;
+    bottom: 3vw;
+    left: 3vw;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+}
+
+.bottom-left img {
+    width: 10vw;
+    height: auto;
+    z-index: 1;
+}
+
+.bottom-left span {
+    font-size: 2vw;
+    color: white;
+    margin-top: 7rem;
+}
+
+.bottom-right {
+    position: absolute;
+    bottom: 2vw;
+    right: 2vw;
+    font-size: 3vw;
+    font-family: 'Kanit', sans-serif;
+    color: #fff;
+    font-style: italic;
+    font-weight: bold;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.modal-content {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(10px);
+    width: 80%;
+    max-width: 700px;
+    margin: 20vh auto;
+    font-size: 1.3rem;
+    padding: 2rem 0.2rem;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    text-align: center;
+    position: relative;
+    font-family: 'Kanit', 'Inter', sans-serif;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    color: var(--tea-dark);
+    animation: popup-fadein 0.3s ease-in-out;
+}
+
+.modal-content img {
+    display: block;
+    margin: 1rem auto;
+    max-width: 100%;
+    height: auto;
+}
+
+
+.modal-content h3,
+.modal-content h4 {
+    font-size: 2rem;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 0.5rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 1.5rem;
+    color: #5e4b3c;
+}
+
+.modal-content p {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: #555;
+}
+
+/* 按鈕字體與內距 */
+.modal-content button,
+.modal-content input[type="file"] {
+    font-size: 1.2rem;
+    padding: 0.5rem 1.2rem;
+}
+
+@keyframes popup-fadein {
+    0% {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* pop視窗動畫效果 */
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #999;
+    transition: color 0.2s ease-in-out;
+}
+.close-btn:hover {
+    color: #000;
+    cursor: pointer;
+}
+
+.task-item {
+    margin: 1rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    background: #fff;
+    border-radius: 10px;
+    /* border-radius: 0 !important; */
+    padding: 1rem 1.5rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    transition: transform 0.2s ease, background 0.3s ease;
+}
+.task-item:hover {
+    background-color: #f9f8f6;
+    transform: translateY(-2px);
+}
+.task-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--tea-brown);
+}
+.task-desc {
+    font-size: 1.2rem;
+    color: #555;
+    flex: 1 1 auto;
+    text-align: left;
+    /* 若你想文字別太靠左可以再加個縮排 */
+    padding-left: 0.5rem;
+}
+.status-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+}
+.status-dot.green {
+    background-color: #28a745;
+}
+.status-dot.red {
+    background-color: #dc3545;
+}
+
+/* pop視窗滾動條 */
+.modal-content {
+    max-height: 70vh;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #ccc transparent;
+}
+
+.modal-content::-webkit-scrollbar {
+    width: 8px;
+}
+.modal-content::-webkit-scrollbar-thumb {
+    background-color: #ccc;
+    border-radius: 4px;
+}
+.modal-content::-webkit-scrollbar-track {
+    background-color: transparent;
+}
+
+/* 判斷是否完成 */
+.task-item.completed {
+    background-color: #e9e9e9;
+    color: #999;
+    pointer-events: none;
+    opacity: 0.7;
+}
+.task-item.completed .task-action-btn {
+    background-color: #ccc;
+    cursor: default;
+    color: white;
+}
+
+/* 天氣卡片 */
+.weather-card-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1rem;
+}
+.weather-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1rem;
+}
+
+.today-weather,
+.air-quality-info,
+.forecast-container {
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    text-align: left;
+}
+
+.forecast-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem; /* ✅ 卡片之間產生空隙 */
+    padding: 0.5rem;
+}
+
+.forecast-container > .forecast-item:last-child {
+    margin-bottom: 2rem;
+}
+
+.forecast-item {
+    background: white;
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    margin: 1rem 0; /* ✅ 上下增加間距，讓卡片分開 */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08); /* ✅ 提供浮起感 */
+    transition: transform 0.2s ease;
+}
+
+.forecast-item:hover {
+    transform: translateY(-2px); /* ✅ 滑過有浮動感 */
+}
+
+.forecast-date {
+    font-weight: bold;
+    color: var(--tea-brown);
+    margin-bottom: 0.5rem;
+}
+
+.forecast-details div {
+    margin-bottom: 0.3rem;
+    font-size: 0.95rem;
+}
+
+.aqi-status {
+    font-size: 1rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.air-details {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.publish-time {
+    font-size: 0.8rem;
+    color: #666;
+}
+
+
+.aqi-status.good { color: green; }
+.aqi-status.moderate { color: orange; }
+.aqi-status.unhealthy { color: red; }
+
+.temp-rain {
+    display: flex;
+    flex-direction: column;  /* ✅ 垂直排列子元素 */
+    align-items: flex-start; /* ✅ 文字靠左對齊 */
+    gap: 0.3rem;             /* ✅ 每行之間的間距 */
+}
+
+/* 圖片 hover 放大效果 */
+.login-btn img,
+.quiz-btn img,
+.bottom-left img {
+    transition: transform 0.3s cubic-bezier(0.32, 0.72, 0.38, 1.12);
+}
+
+.login-btn:hover img,
+.quiz-btn:hover img,
+.bottom-left:hover img {
+    transform: scale(1.3);
+    /* 你可以把 1.1 改成 1.08、1.15，依照你想放大的程度調整 */
+}
+
+/* 統一所有 modal 內部卡片區塊（白底卡片）的樣式 */
+.modal-content > .card-unify,
+.modal-content > .task-item,
+.modal-content > .today-weather,
+.modal-content > .air-quality-info,
+.modal-content > .forecast-container {
+    margin: 0 auto 0.7rem auto;      /* 上下間距縮短（0.7rem）*/
+    padding: 1.2rem 1.2rem;          /* 內距減少，不要太厚 */
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    width: 97%;                      /* 變更寬！ */
+    max-width: 480px;                /* 可依視覺再微調，建議400~520px之間 */
+    box-sizing: border-box;
+}
+
+/* 如果 .forecast-container 內部要多卡片，可以單獨設置子項目 */
+.forecast-item {
+    margin-bottom: 1rem;
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+}
+
+/* 儲存圖片 - 柔和深綠 */
+.task-action-btn.btn-photo {
+    background: #96B381;
+    color: #fff;
+    border: none;
+  }
+  .task-action-btn.btn-photo:hover {
+    background: #7d9c6a;
+  }
+  
+  /* 領取優惠 - 奶茶灰棕 */
+  .task-action-btn.btn-coupon {
+    background: #DACBB3;
+    color: #675b45;
+    border: none;
+  }
+  .task-action-btn.btn-coupon:hover {
+    background: #cfc8b2;
+    color: #4e4128;
+  }  
+  
+  /* 已完成還是維持灰色 */
+  .task-item.completed .task-action-btn {
+    background-color: #ccc !important;
+    color: white !important;
+  }
+
+  #popup-modal-weather .modal-content h4 {
+    margin-top: 2rem;
+  }
+  #forecastContainerTop3 {
+    margin-bottom: 1rem; /* 或你想要的間距，例如 2rem */
+  }
+
+  /* popup再美化 */
+  .task-title {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--tea-brown);
+  }
+  
+  .task-desc {
+    font-size: 1.1rem;
+    color: #444;
+    padding-left: 0.75rem;
+  }
+  .task-action-btn {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .task-action-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  .task-item:not(.completed) {
+    background: #fefdf6;
+    border-left: 6px solid var(--tea-green);
+  }
+  .task-item {
+    animation: fadeInUp 0.4s ease both;
+  }
+  @keyframes fadeInUp {
+    from { transform: translateY(15px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .task-item i.bi {
+    flex-shrink: 0;
+}
+.temp-cold {
+    color: #3a85ff;
+    font-weight: bold;
+}
+.temp-hot {
+    color: #e63946;
+    font-weight: bold;
+}
+.forecast-container {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 1rem;
+    padding: 1rem;
+}
+  
+.forecast-item {
+    flex: 0 0 200px;
+    scroll-snap-align: start;
+    background: white;
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.homepage-task-list {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin: 1rem auto 0 auto; /* ✅ 原本是 2rem，改成 1rem 更緊湊 */
+    max-width: 1000px;
+    flex-wrap: wrap;
+}
+
+.quiz-layout {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    gap: 2rem;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+  }
+  
+  .quiz-side {
+    flex: 1;
+    font-size: 2vw;
+    color: #373f2d;
+    font-family: 'Instrument Sans', sans-serif;
+    text-align: center;
+  }
+  
+  .quiz-center {
+    flex: 0 0 auto;
+  }
+  
+  .quiz-image-wrapper {
+    position: relative;
+    display: inline-block;
+    padding: 0 2rem; /* 給垂直線空間 */
+  }
+  
+  /* 垂直線 */
+  .quiz-image-wrapper::before,
+  .quiz-image-wrapper::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background-color: var(--tea-brown);
+  }
+  
+  .quiz-image-wrapper::before {
+    left: -5rem;
+  }
+  
+  .quiz-image-wrapper::after {
+    right: -5rem;
+  }
+  
+  .quiz-image {
+    max-width: 200px;
+    display: block;
+    height: auto;
+  }
+  
+  .quiz-label {
+    position: absolute;
+    bottom: 30%;
+    left: 20%;
+    transform: translateY(0%) translateX(0%); /* 保持位置穩定 */
+    font-size: 1.2rem;
+    color: #3c2f2f;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  
+.quiz-image-wrapper::before,
+.quiz-image-wrapper::after {
+    transition: opacity 0.3s ease;
+}
+  
+/* === 響應式 === */
+@media screen and (max-width: 768px) {
+    .main-title {
+        font-size: 20vw;
+        line-height: 1; /* ✅ 新增這行讓行間縮小 */
+    }
+    .task-button span,
+    .login-btn span,
+    .quiz-btn span,
+    .bottom-left span {
+        font-size:6vw;
+    }
+    .task-button img,
+    .login-btn img,
+    .quiz-btn img,
+    .bottom-left img {
+        width: 30vw;
+    }
+    .location-info {
+        font-size: 6vw;
+    }
+    .location-divider {
+        font-size: 5vw;
+    }
+    .bottom-right {
+        font-size: 6vw;
+    }
+
+    .task-button {
+        flex: 1 1 calc(45% - 1rem);
+        justify-content: center;
+        max-width: none;
+    }
+
+    .task-button img {
+        width: 24px;
+    }
+
+    .task-item{
+        margin: 1rem 0rem;
+    }
+
+    .modal-content{
+        padding: 2rem 2rem;
+    }
+
+    .modal-content.modal-responsive {
+        font-size: 1rem;
+        padding: 1.5rem;
+    }
+    .modal-content.modal-responsive h3,
+    .modal-content.modal-responsive h4 {
+        font-size: 1.5rem;
+    }
+    .task-title {
+        font-size: 1.2rem;
+    }
+    .task-action-btn,
+    .modal-content.modal-responsive p,
+    .modal-content.modal-responsive input,
+    .modal-content.modal-responsive button {
+        font-size: 1rem;
+    }
+    .forecast-item {
+        font-size: 1.2rem;
+        padding: 0.8rem;
+    }
+
+    .forecast-details div,
+    .air-details {
+        font-size: 1rem;
+    }
+
+    .today-weather,
+    .air-quality-info,
+    .forecast-container {
+        padding: 0.5rem;
+    }
+    .today-weather {
+        margin-left: 0rem;    /* 原本可能比較大，這裡縮小 */
+        margin-right: 0rem;
+        padding-left: 0.5rem;   /* padding 視覺再縮一點 */
+        padding-right: 0.5rem;
+    }
+    .weather-card{
+        padding: 0rem;
+    }
+
+    .main-content{
+        margin-top: 5vh !important;
+        margin-bottom: 2vh !important;
+    }
+
+    .quiz-layout {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+      }
+    
+      .quiz-side {
+        writing-mode: horizontal-tb;
+        font-size: 1.2rem;
+        flex: 0 0 auto;
+      }
+    
+      .quiz-side.left,
+      .quiz-side.right {
+        order: 2;
+        margin: 0 1rem;
+      }
+    
+      .quiz-center {
+        order: 1;
+      }
+    
+      /* 並排地名容器 */
+      .quiz-side.left {
+        display: inline-block;
+      }
+      .quiz-side.right {
+        display: inline-block;
+      }
+    
+      /* ❌ 隱藏直線 */
+      .quiz-image-wrapper::before,
+      .quiz-image-wrapper::after {
+        display: none;
+      }
+    
+      /* 讓左右文字同行 */
+      .quiz-layout .quiz-side.left,
+      .quiz-layout .quiz-side.right {
+        display: inline-block;
+      }
+      .quiz-label {
+        bottom: 20%;
+        left: 10%;
+        font-size: 1rem;
+      }
+}

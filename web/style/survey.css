@@ -1,0 +1,131 @@
+.survey-form {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.question {
+  margin-bottom: 20px;
+  padding: 15px;
+  background-color: #f9f9f9;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease;
+  animation: fadeInUp 0.6s ease forwards;
+  opacity: 0;
+}
+
+.question:nth-child(1) { animation-delay: 0.1s; }
+.question:nth-child(2) { animation-delay: 0.2s; }
+.question:nth-child(3) { animation-delay: 0.3s; }
+.question:nth-child(4) { animation-delay: 0.4s; }
+
+.question:hover {
+  transform: scale(1.01);
+}
+
+.options {
+  margin-top: 10px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 5px 0;
+  margin-bottom: 10px;
+  padding: 12px 16px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #f1f5f0;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.option:hover {
+  background-color: #e4ede1;
+  border-radius: 5px;
+  border-color: var(--tea-green);
+}
+
+.option input[type="radio"] {
+  margin: 0;
+  cursor: pointer;
+}
+
+textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  resize: vertical;
+  min-height: 80px;
+}
+
+.survey-message {
+  margin-top: 15px;
+  padding: 10px;
+  border-radius: 4px;
+}
+
+.auth-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 8px 16px;
+  background-color: #4CAF50;
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background-color: #45a049;
+}
+
+.form-check-input:checked {
+  background-color: var(--tea-green);
+  border-color: var(--tea-green);
+}
+
+.form-check-input {
+  margin-right: 10px;
+}
+
+#teaPersonalityResult {
+  max-width: 350px;
+  margin: 0 auto;
+  text-align: center;
+}
+img #teaTypeImage.img-fluid, #teaTypeImage {
+  max-width: 220px !important;
+  width: 30% !important;
+  height: auto !important;
+  display: block;
+  margin: 1.5rem auto !important;
+}
+
+
+@keyframes fadeInUp {
+  0% {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0px);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .question p {
+    font-size: 1rem;
+  }
+  .form-check-label {
+    font-size: 0.95rem;
+  }
+}

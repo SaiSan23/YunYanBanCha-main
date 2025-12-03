@@ -1,0 +1,181 @@
+/* .form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.auth-container {
+    display: flex;
+    gap: 20px;
+}
+
+.auth-form {
+    flex: 1;
+}
+
+.user-info {
+    margin-top: 10px;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-radius: 4px;
+}
+
+.error {
+    color: red;
+    margin-top: 5px;
+}
+
+.success {
+    color: green;
+    margin-top: 5px;
+} */
+
+.login-container {
+  max-width: 500px;
+  margin: 2rem auto;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.login-title {
+  text-align: center;
+  color: var(--tea-dark);
+  margin-bottom: 1.5rem;
+}
+
+/* 忘記密碼 */
+.forgot-password a {
+  color: var(--tea-brown);
+}
+.forgot-password a:hover {
+  color: var(--tea-dark);
+}
+
+/* 社群登入按鈕 */
+.social-login {
+  border-top: 1px solid #dee2e6;
+  padding-top: 1.5rem;
+  margin-top: 1.5rem;
+}
+.social-login-btn {
+  width: 100%;
+  margin-bottom: 1rem;
+  padding: 0.5rem;
+  border: 1px solid #dee2e6;
+  background-color: white;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+.social-login-btn:hover {
+  background-color: #f8f9fa;
+  border-color: #adb5bd;
+}
+.social-login-btn img {
+  width: 24px;
+  height: 24px;
+  margin-right: 10px;
+}
+
+/* 通用按鈕 */
+.btn {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 4px;
+  text-decoration: none;
+}
+.hidden {
+  display: none;
+}
+
+/* 註冊專用（已有於註冊頁，問卷頁不特別使用到） */
+.register-container {
+  max-width: 500px;
+  margin: 2rem auto;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.register-title {
+  text-align: center;
+  color: var(--tea-dark);
+  margin-bottom: 1.5rem;
+}
+.password-requirements {
+  font-size: 0.9rem;
+  color: #6c757d;
+}
+.password-requirements ul {
+  padding-left: 1.5rem;
+  margin-bottom: 0;
+}
+/* 預設狀態 */
+.password-requirements li {
+  color: #999;
+  transition: all 0.3s ease;
+  list-style: none;
+  position: relative;
+  padding-left: 1.5rem;
+  opacity: 0.6;
+}
+
+/* 圖示預設為 ❌ */
+.password-requirements li::before {
+  content: '✖';
+  position: absolute;
+  left: 0;
+  color: #999;
+  transition: all 0.3s ease;
+  transform: scale(1);
+}
+
+/* 達成條件變 ✔️ 並變綠色 */
+.password-requirements li.valid {
+  color: green;
+  opacity: 1;
+  font-weight: bold;
+}
+
+.password-requirements li.valid::before {
+  content: '✔';
+  color: green;
+  transform: scale(1.2);
+  animation: bounce 0.3s ease;
+}
+
+/* 簡單彈跳動畫 */
+@keyframes bounce {
+  0%   { transform: scale(0.8); }
+  50%  { transform: scale(1.3); }
+  100% { transform: scale(1.2); }
+}
+
+/* .password-requirements li::before {
+  content: "• ";
+} */
+
+/* 模態框（已有於註冊頁，問卷頁不特別使用到） */
+.modal-content {
+  border-radius: 10px;
+}
+.modal-header {
+  background-color: var(--tea-light);
+  border-bottom: 1px solid #dee2e6;
+}
+.modal-footer {
+  background-color: #f8f9fa;
+  border-top: 1px solid #dee2e6;
+}

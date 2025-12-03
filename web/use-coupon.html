@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理者－優惠券</title>
+</head>
+
+<body>
+    <div class="modal-content" id="modal-content">
+
+    </div>
+
+    <!-- 引入 JavaScript 檔案 -->
+    <script src="js/auth.js"></script>
+    <script src="js/popup.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const manager = localStorage.getItem('user_id');
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const userId = urlParams.get('user_id');
+        const missionId = parseInt(urlParams.get('mission_id')) || 0;
+        const couponId = parseInt(urlParams.get('coupon_id')) || 0;
+
+        if (!userId || (missionId === 0 && couponId === 0)) {
+            window.history.back();
+            return;
+        }
+
+        if (missionId > 0) {
+            getMissionCouponData(userId, missionId);
+        } else if (couponId > 0) {
+            getSpecialCouponData(userId, couponId);
+        }
+    });
+
+    async function getMissionCouponData(userId, missionId) {
+        const res = await fetch(`http://localhost:5003/missions/coupon/${userId}/${missionId}`);
+        const data = await res.json();
+        const modalContent = document.getElementById('modal-content');
+
+        let html = `
+            <h4>${data.coupon_shop}</h4>
+            <p>${data.coupon_des}</p>
+            <p>開始日期：${data.coupon_start ? new Date(data.coupon_start).toISOString().slice(0, 10) : ''}</p>
+            <p>結束日期：${data.coupon_end ? new Date(data.coupon_end).toISOString().slice(0, 10) : ''}</p>
+            <button onclick="window.location.href = 'index.html';">取消</button>
+            <button onclick="updateMissionComplete(${userId}, ${missionId})">確認</button>
+        `;
+        modalContent.innerHTML = html;
+    }
+
+    async function updateMissionComplete(userId, missionId) {
+        const manager = localStorage.getItem('user_id');
+        const token = localStorage.getItem('token');
+
+        const response = await fetch('http://localhost:5003/missions/coupon/', {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({ manager, user_id: userId, mission_id: missionId })
+        });
+
+        const data = await response.json();
+        if (response.ok) {
+            TeaUtils.showAlert('優惠券確認成功！', 'success');
+        } else {
+            TeaUtils.showAlert(data.error || '優惠券確認失敗', 'error');
+        }
+    }
+
+    // ✅ 處理特殊優惠券資料
+    async function getSpecialCouponData(userId, couponId) {
+        const res = await fetch(`http://localhost:5005/coupons/${userId}`);
+        const data = await res.json();
+        const modalContent = document.getElementById('modal-content');
+
+        const coupon = data.coupons?.find(c => c.status === 'unused' && c.type === '特殊' && c.code && parseInt(c.coupon_id) === couponId);
+        if (!coupon) {
+            modalContent.innerHTML = `<p>找不到符合條件的特殊優惠券。</p>`;
+            return;
+        }
+
+        let html = `
+            <h4>特殊優惠券：${coupon.code}</h4>
+            <p>${coupon.description}</p>
+            <p>指派時間：${coupon.assigned_at ? new Date(coupon.assigned_at).toISOString().slice(0, 10) : ''}</p>
+            <p>狀態：${coupon.status}</p>
+            <button onclick="window.location.href = 'index.html';">取消</button>
+            <button onclick="updateSpecialCouponStatus(${userId}, '${coupon.coupon_id}')">確認使用</button>
+        `;
+        modalContent.innerHTML = html;
+    }
+
+    async function updateSpecialCouponStatus(userId, couponId) {
+        const manager = 'authorized';
+
+        const response = await fetch('http://localhost:5005/coupons/use', {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ user_id: userId, coupon_id: couponId, manager })
+        });
+
+        const data = await response.json();
+        if (response.ok) {
+            TeaUtils.showAlert('特殊優惠券已成功核銷！', 'success');
+        } else {
+            TeaUtils.showAlert(data.error || '核銷失敗', 'error');
+        }
+    }
+
+    
+</script>
+
+    <!-- SweetAlert2 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</body>
+
+</html>

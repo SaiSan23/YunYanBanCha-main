@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+*.env
+
+# Docker / Database volumes
+db_data/
+mysql-data/
+
+# System
+.DS_Store
+.vscode/
+
+# Logs
+*.log

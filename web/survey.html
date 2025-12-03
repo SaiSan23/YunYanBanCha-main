@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>茶型人格問卷</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- 茶主題全域樣式 -->
+  <link rel="stylesheet" href="style/main.css" />
+  <!-- 登入／註冊通用樣式（含 .btn, 卡片、響應式等） -->
+  <link rel="stylesheet" href="style/auth.css" />
+  <!-- A 版問卷專用樣式 -->
+  <link rel="stylesheet" href="style/survey.css" />
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- 導覽列 -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-tea-dark" href="index.html">茶主題問卷</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav nav-links"></ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 主要內容 -->
+  <main class="container flex-fill my-5">
+    <!-- 問卷卡片 -->
+    <div class="card p-4 mb-4">
+      <h2 id="questionnaire-title" class="mb-3">茶型人格問卷</h2>
+      <p class="mb-4">感謝您參與我們的問卷調查，您的回答將幫助我們了解您的茶型人格！</p>
+
+      <!-- 問卷表單區 -->
+      <div id="surveyForm" class="survey-form mb-4">
+        <form id="userSurvey">
+          <div id="questionsContainer">
+            <!-- 動態生成的問題將在此處顯示 -->   
+          </div>
+
+          <button type="submit" class="btn btn-primary">提交問卷</button>
+          <div id="surveyMessage" class="survey-message hidden"></div>
+        </form>
+      </div>
+
+      <!-- 未登入提示區（登入後可保存問卷） -->
+      <div id="loginPrompt" class="hidden">
+        <p>您的問卷已暫存。要將結果保存到您的帳戶，請登入或註冊。</p>
+        <div class="auth-buttons">
+          <a href="login.html" class="btn btn-primary">登入</a>
+          <a href="register.html" class="btn btn-outline-primary">註冊</a>
+        </div>
+      </div>
+
+      <!-- 成功提交後顯示區 -->
+      <div id="surveySuccess" class="hidden">
+        <h3 class="mb-3">感謝您完成問卷！</h3>
+        <p class="mb-4">您的茶型人格結果已成功提交。</p>
+        <div id="teaPersonalityResult" class="hidden">
+          <h4 id="teaTypeName" class="mb-2"></h4>
+          <p id="teaTypeDescription" class="mb-3"></p>
+          <img id="teaTypeImage" src="" alt="茶型人格圖片" class="img-fluid" style="width:30%;height:auto;" />
+        </div>
+        <a href="index.html" class="btn btn-outline-primary mt-3">返回首頁</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- 頁腳 -->
+  <footer class="footer mt-auto py-3 bg-white border-top">
+    <div class="container text-center">
+      <span class="text-muted">© 2025 茶主題問卷測驗. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <!-- 登入／登出控制腳本 -->
+  <script src="js/auth.js"></script>
+  <!-- 問卷功能腳本 -->
+  <script src="js/survey.js"></script>
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- SweetAlert2 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</body>
+
+</html>

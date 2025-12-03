@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>雲雁伴茶</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,400;1,700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,700;1,700&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="style/index.css" rel="stylesheet" />
+</head>
+<body>
+
+    <!-- 任務列表 Modal -->
+    <div id="popup-modal-task" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeMissionModal()">×</span>
+        <h3>任務列表</h3>
+        <div id="modalMissionContent">載入中...</div>
+    </div>
+    </div>
+
+
+    <div class="container">       
+        <!-- 背景圖 -->
+        <div class="background-image"></div>
+        <div class="top-nav">
+            <div class="logo-section">
+                <h1 class="main-title">雲雁伴茶</h1>
+                <div class="task-list" style="display: flex; align-items: center; gap: 0.5rem;">
+                <!-- 彈窗按鈕 -->
+                <!-- <button class="task-button" data-popup="任務列表"><span class="reward-text">任務列表</span></button>
+                <button class="task-button" data-popup="獎卷列表"><span class="reward-text">使用優惠</span></button>
+                <button class="task-button" data-popup="天氣預報"><span class="reward-text">天氣預報</span></button> -->
+                </div>
+            </div>
+            <a id="authButton" class="login-btn" href="#">
+                <img src="/images/v7_250.png" alt="登入圖示" />
+                <span id="authText">登入</span>
+            </a>
+
+        </div>
+
+        <!-- ✅ 彈窗內容 -->
+        <!-- ✅ 任務列表 Modal -->
+        <div id="popup-modal-task" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3>任務列表</h3>
+
+            <div id="modalMissionContent">載入中...</div>
+        </div>
+        </div>
+
+        <!-- ✅ 獎券列表 Modal -->
+        <div id="popup-modal-coupon" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3>優惠券列表</h3>
+            <div id="couponContent">載入中...</div>  <!-- ✅ 專門放動態內容 -->
+        </div>
+        </div>
+        
+        <!-- ✅ 儲存圖片 Popup -->
+        <div id="upload-popup" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closePopup('upload-popup')">&times;</span>
+            <h4>請上傳任務圖片</h4>
+            <input type="file" />
+            <br /><br />
+            <button id="cameraUploadBtn">上傳完成</button>
+        </div>
+        </div>
+
+        <!-- ✅ 任務優惠券 Popup -->
+        <div id="coupon-popup" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closePopup('coupon-popup')">&times;</span>
+            <h4 id="couponShop">南海茶道</h4>
+            <p><span id="couponDescription">任意品項折扣5元<span><br />限此任務使用</p>
+            <img src="http://www.funcode-tech.com/Encoder_Service/img.aspx?custid=1&username=public&codetype=QR&EClevel=0&data=https://www.youtube.com/watch?v=dQw4w9WgXcQ" alt="QR Code" id="couponQRCode"/>
+            <p>請給店家掃描上方QR Code，以使用優惠券</p>
+            <span id="couponStart">開始日期</span>～<span id="couponEnd">結束日期</span>
+            <br /><br />
+            <button onclick="closePopup('coupon-popup')">關閉</button>
+        </div>
+        </div>
+        
+        <!-- ✅ 特殊優惠券QRCode Popup -->
+        <div id="special-coupon-popup" class="modal">
+            <div class="modal-content">
+                <span class="close-btn" onclick="closePopup('special-coupon-popup')">&times;</span>
+                <h4>優惠券 QR Code</h4>
+                <p>優惠券代碼：<strong id="specialCouponCode"></strong></p>
+                <img id="specialCouponQRCode" src="" alt="QR Code" />
+                <p>請給店家掃描上方 QR Code，以使用此優惠券。</p>
+                <br />
+                <button onclick="closePopup('special-coupon-popup')">關閉</button>
+            </div>
+        </div>
+
+        <!-- ✅ 天氣預報 Modal -->
+        <div id="popup-modal-weather" class="modal">
+            <div class="modal-content">
+                <span class="close-btn" onclick="closePopup('popup-modal-weather')">&times;</span>
+                <h3>天氣與空氣品質</h3>
+
+                <div class="weather-card">
+                    <div class="location-selector">
+                        <label for="locationSelector">選擇地區：</label>
+                        <select id="locationSelector" onchange="changeLocation(this.value)">
+                            <option value="鹿谷鄉">鹿谷鄉</option>
+                            <option value="魚池鄉">魚池鄉</option>
+                            <option value="國姓鄉">國姓鄉</option>
+                        </select>
+                    </div>
+
+                    <div class="weather-info">
+                        <div class="today-weather">
+                            <div id="locationName"></div>
+                            <div class="weather-description" id="weatherDescription">讀取中...</div>
+                            <div class="temp-rain">
+                                <span>溫度: <span id="temperature"></span>°C</span>
+                                <span>降雨機率: <span id="rainProb"></span>%</span>
+                                <span>紫外線指數: <span id="uvIndex"></span></span>
+                            </div>
+                        </div>         
+
+                        <h4>空氣品質</h4>
+                        <div class="air-quality-info">                           
+                            <div class="aqi-status">
+                                <span id="aqiLocation">--</span>
+                                <span>AQI: <span id="aqiValue">--</span></span>
+                                <span>(<span id="aqiStatus"></span>)</span>
+                            </div>
+                            <div class="air-details">
+                                <div>PM2.5: <span id="pm25Value"></span> μg/m³</div>
+                                <div>PM10: <span id="pm10Value"></span> μg/m³</div>
+                            </div>
+                            <div class="publish-time">發布時間: <span id="publishTime"></span></div>
+                        </div>
+
+                        <div>
+                            <h4>未來預報</h4>
+                            <div id="forecastContainerTop3" class="forecast-container">
+                                <!-- 預報內容將由 JavaScript 動態生成 -->
+                            </div>
+                            <div id="forecastContainerOther" class="forecast-container">
+                                <!-- 預報內容將由 JavaScript 動態生成 -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <!-- 登出確認彈窗 -->
+        <div id="logout-popup" class="modal">
+            <div class="modal-content">
+                <span class="close-btn" onclick="closePopup('logout-popup')">&times;</span>
+                <h4>確認登出？</h4>
+                <p>您確定要登出嗎？</p>
+                <button onclick="confirmLogout()">確定登出</button>
+                <button onclick="closePopup('logout-popup')">取消</button>
+            </div>
+        </div>
+
+        <div class="homepage-task-list">
+            <button class="task-button" data-popup="任務列表"><span class="reward-text">任務列表</span></button>
+            <button class="task-button" data-popup="獎卷列表"><span class="reward-text">使用優惠</span></button>
+            <button class="task-button" data-popup="天氣預報"><span class="reward-text">天氣預報</span></button>
+        </div>
+        <!-- 中央內容 -->
+        <div class="main-content">
+            <!-- 地點資訊 -->
+            <!-- <div class="location-info">
+                <span>大雁休閒</span>
+                <span class="location-divider">|</span>
+                <span>小半天</span>
+            </div>
+
+
+            <a href="survey.html" class="quiz-btn" onclick="checkSurveyCompletion()">
+                <img src="/images/v7_248.png" alt="測驗圖示" />
+                <span>測驗</span>
+            </a> -->
+            <div class="quiz-layout">
+                <div class="quiz-side left">小半天</div>
+              
+                <div class="quiz-center">
+                    <a href="survey.html" class="quiz-btn">
+                        <div class="quiz-image-wrapper">
+                          <img src="/images/v7_248.png" class="quiz-image" />
+                          <span class="quiz-label">測驗</span>
+                        </div>
+                      </a>                      
+                </div>
+              
+                <div class="quiz-side right">大雁休閒</div>
+              </div>                                        
+        </div>
+
+        <!-- 底部 -->
+        <a href="#" id="profileLink" class="bottom-left">
+            <img src="/images/v7_249.png" alt="背包圖示" />
+            <span>個人頁面</span>
+        </a>
+        <div class="bottom-right">Yún Yàn Bàn Chá</div>
+    </div>
+
+    <!-- popup.js 需要用到 checkLoginStatus()，要確保auth.js檔案先被引用。 -->
+    <script src="js/other.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/popup.js"></script>
+    <script src="js/header-islogging.js"></script>
+    <!-- SweetAlert2 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        document.getElementById('profileLink')?.addEventListener('click', function (e) {
+            e.preventDefault();
+            // if (typeof checkLoginStatus !== 'function' || !checkLoginStatus()) {
+            //     alert('請先登入才能查看個人頁面');
+            //     window.location.href = 'login.html';
+            //     return;
+            // }
+            window.location.href = 'profile.html';
+        });
+    </script>
+</body>
+</html>
+

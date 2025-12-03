@@ -1,0 +1,265 @@
+:root {
+  --tea-green: #A8C686;
+  --tea-brown: #967259;
+  --tea-light: #F3F8E9;
+  --tea-dark: #596C56;
+  --tea-accent: #E4C988;
+}
+
+/* 讓頁面高度撐滿並使用 Flexbox 推送 Footer */
+html, body {
+  height: 100%;
+  margin: 0;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--tea-light);
+  color: var(--tea-dark);
+  font-family: "Noto Sans TC", sans-serif;
+}
+
+main {
+  flex: 1;
+}
+
+/* 導覽列 */
+.navbar {
+  background-color: white;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.navbar-brand {
+  color: var(--tea-dark) !important;
+  font-weight: bold;
+}
+.nav-link {
+  color: var(--tea-brown) !important;
+  transition: color 0.3s ease;
+}
+.nav-link:hover,
+.nav-link.active {
+  color: var(--tea-dark) !important;
+}
+
+/* 按鈕樣式 */
+.btn-primary {
+  background-color: var(--tea-green) !important;
+  border-color: var(--tea-green) !important;
+  color: white !important;
+}
+.btn-primary:hover {
+  background-color: var(--tea-dark) !important;
+  border-color: var(--tea-dark) !important;
+}
+.btn-outline-primary {
+  color: var(--tea-green) !important;
+  border-color: var(--tea-green) !important;
+}
+.btn-outline-primary:hover {
+  background-color: var(--tea-green) !important;
+  color: white !important;
+}
+
+/* 卡片底色與陰影 */
+.card {
+  border: none;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-5px);
+}
+
+/* 排版與間距 */
+.container {
+  max-width: 1000px;
+}
+.placeholder-box {
+  background-color: #f8f9fa;
+  border: 2px dashed #dee2e6;
+  border-radius: 8px;
+  padding: 4rem 2rem;
+  text-align: center;
+  color: #6c757d;
+  font-size: 1.2rem;
+}
+
+/* Footer */
+.footer {
+  background-color: white;
+  border-top: 1px solid rgba(0,0,0,0.1);
+}
+
+
+.dropdown-toggle::after {
+  display: none; /* 移除預設箭頭 */
+}
+
+.avatar-sm {
+  width: 36px;
+  height: 36px;
+  font-size: 1.2rem;
+  background-color: var(--tea-green);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+/* 天氣卡片樣式 */
+.weather-card {
+    margin-bottom: 20px;
+}
+
+.location-selector {
+    margin-bottom: 15px;
+}
+
+.location-selector select {
+    padding: 5px 10px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+}
+
+.weather-info {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.today-weather {
+    padding: 15px;
+    background-color: #f5f5f5;
+    border-radius: 8px;
+}
+
+.weather-description {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.temp-rain {
+    display: flex;
+    justify-content: space-between;
+}
+
+.temp-rain span {
+    margin: auto 5px;
+}
+
+.forecast-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.forecast-item {
+    flex: 1;
+    min-width: 150px;
+    padding: 10px;
+    background-color: #f5f5f5;
+    border-radius: 8px;
+}
+
+.forecast-date {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.forecast-details {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.air-quality-info {
+    padding: 15px;
+    background-color: #f5f5f5;
+    border-radius: 8px;
+}
+
+.aqi-status {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.air-details {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.publish-time {
+    font-size: 0.9em;
+    color: #666;
+    text-align: right;
+}
+
+.weather-details, .forecast-details {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.weather-icon {
+    font-size: 1.5em;
+}
+
+.temperature {
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+.humidity-icon {
+    color: #4a90e2;
+}
+
+.forecast {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.forecast-day {
+    flex: 1;
+    padding: 10px;
+    background-color: #f5f5f5;
+    border-radius: 8px;
+}
+
+.forecast-date {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.air-quality-info {
+    padding: 10px;
+    background-color: #f5f5f5;
+    border-radius: 8px;
+}
+
+.air-details {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+img#teaTypeImage.img-fluid, #teaTypeImage {
+  max-width: 220px !important;
+  width: 30% !important;
+  height: auto !important;
+  display: block;
+  margin: 1.5rem auto !important;
+}
+
+/* 響應式：若有需要可補充 */
+@media (max-width: 768px) {
+  .btn-lg {
+    width: 100%;
+  }
+}

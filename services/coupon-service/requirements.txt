@@ -1,0 +1,5 @@
+Flask
+Werkzeug
+flask-cors
+mysql-connector-python
+datetime
